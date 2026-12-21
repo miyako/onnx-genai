@@ -188,6 +188,11 @@ jobs:
           cp packages/Windows/onnx-genai.exe onnx-genai/Resources/bin/Windows/onnx-genai.exe
           cp packages/WindowsARM/onnx-genai.exe onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe
           chmod +x onnx-genai/Resources/bin/macOS/onnx-genai
+          # The freshly built Windows executables are unsigned: drop the evidence
+          # of the previous signing run so the tree never claims a signature it
+          # no longer has. Re-run windows-signing.yml afterwards.
+          rm -f onnx-genai/Resources/bin/Windows/onnx-genai.exe.signing-evidence.json \
+                onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe.signing-evidence.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add onnx-genai/Resources/bin/
