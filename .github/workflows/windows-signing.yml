@@ -31,6 +31,11 @@ jobs:
           cp -- "onnx-genai/Resources/bin/Windows/onnxruntime.dll" "unsigned/onnxruntime.dll"
           cp -- "onnx-genai/Resources/bin/Windows/onnxruntime_providers_shared.dll" "unsigned/onnxruntime_providers_shared.dll"
           cp -- "onnx-genai/Resources/bin/Windows/ortextensions.dll" "unsigned/ortextensions.dll"
+          cp -- "onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe" "unsigned/onnx-genai-arm64.exe"
+          cp -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime-genai.dll" "unsigned/onnxruntime-genai-arm64.dll"
+          cp -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime.dll" "unsigned/onnxruntime-arm64.dll"
+          cp -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime_providers_shared.dll" "unsigned/onnxruntime_providers_shared-arm64.dll"
+          cp -- "onnx-genai/Resources/bin/WindowsARM/ortextensions.dll" "unsigned/ortextensions-arm64.dll"
       - name: Upload unsigned PE files
         id: unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -62,7 +67,7 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      SIGN_MAP: '[{"member": "onnx-genai.4dbase/Resources/bin/Windows/onnx-genai.exe", "rel": "onnx-genai.exe", "basename": "onnx-genai.exe", "source": "onnx-genai/Resources/bin/Windows/onnx-genai.exe"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime-genai.dll", "rel": "onnxruntime-genai.dll", "basename": "onnxruntime-genai.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime-genai.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime.dll", "rel": "onnxruntime.dll", "basename": "onnxruntime.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime_providers_shared.dll", "rel": "onnxruntime_providers_shared.dll", "basename": "onnxruntime_providers_shared.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime_providers_shared.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/ortextensions.dll", "rel": "ortextensions.dll", "basename": "ortextensions.dll", "source": "onnx-genai/Resources/bin/Windows/ortextensions.dll"}]'
+      SIGN_MAP: '[{"member": "onnx-genai.4dbase/Resources/bin/Windows/onnx-genai.exe", "rel": "onnx-genai.exe", "basename": "onnx-genai.exe", "source": "onnx-genai/Resources/bin/Windows/onnx-genai.exe"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime-genai.dll", "rel": "onnxruntime-genai.dll", "basename": "onnxruntime-genai.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime-genai.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime.dll", "rel": "onnxruntime.dll", "basename": "onnxruntime.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/onnxruntime_providers_shared.dll", "rel": "onnxruntime_providers_shared.dll", "basename": "onnxruntime_providers_shared.dll", "source": "onnx-genai/Resources/bin/Windows/onnxruntime_providers_shared.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/Windows/ortextensions.dll", "rel": "ortextensions.dll", "basename": "ortextensions.dll", "source": "onnx-genai/Resources/bin/Windows/ortextensions.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/WindowsARM/onnx-genai.exe", "rel": "onnx-genai-arm64.exe", "basename": "onnx-genai-arm64.exe", "source": "onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe"}, {"member": "onnx-genai.4dbase/Resources/bin/WindowsARM/onnxruntime-genai.dll", "rel": "onnxruntime-genai-arm64.dll", "basename": "onnxruntime-genai-arm64.dll", "source": "onnx-genai/Resources/bin/WindowsARM/onnxruntime-genai.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/WindowsARM/onnxruntime.dll", "rel": "onnxruntime-arm64.dll", "basename": "onnxruntime-arm64.dll", "source": "onnx-genai/Resources/bin/WindowsARM/onnxruntime.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/WindowsARM/onnxruntime_providers_shared.dll", "rel": "onnxruntime_providers_shared-arm64.dll", "basename": "onnxruntime_providers_shared-arm64.dll", "source": "onnx-genai/Resources/bin/WindowsARM/onnxruntime_providers_shared.dll"}, {"member": "onnx-genai.4dbase/Resources/bin/WindowsARM/ortextensions.dll", "rel": "ortextensions-arm64.dll", "basename": "ortextensions-arm64.dll", "source": "onnx-genai/Resources/bin/WindowsARM/ortextensions.dll"}]'
       UNSIGNED_ARTIFACT_ID: ${{ needs.stage.outputs.artifact-id }}
       UNSIGNED_ARTIFACT_DIGEST: ${{ needs.stage.outputs.artifact-digest }}
     steps:
@@ -137,6 +142,11 @@ jobs:
           git add -- "onnx-genai/Resources/bin/Windows/onnxruntime.dll" "onnx-genai/Resources/bin/Windows/onnxruntime.dll.signing-evidence.json"
           git add -- "onnx-genai/Resources/bin/Windows/onnxruntime_providers_shared.dll" "onnx-genai/Resources/bin/Windows/onnxruntime_providers_shared.dll.signing-evidence.json"
           git add -- "onnx-genai/Resources/bin/Windows/ortextensions.dll" "onnx-genai/Resources/bin/Windows/ortextensions.dll.signing-evidence.json"
+          git add -- "onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe" "onnx-genai/Resources/bin/WindowsARM/onnx-genai.exe.signing-evidence.json"
+          git add -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime-genai.dll" "onnx-genai/Resources/bin/WindowsARM/onnxruntime-genai.dll.signing-evidence.json"
+          git add -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime.dll" "onnx-genai/Resources/bin/WindowsARM/onnxruntime.dll.signing-evidence.json"
+          git add -- "onnx-genai/Resources/bin/WindowsARM/onnxruntime_providers_shared.dll" "onnx-genai/Resources/bin/WindowsARM/onnxruntime_providers_shared.dll.signing-evidence.json"
+          git add -- "onnx-genai/Resources/bin/WindowsARM/ortextensions.dll" "onnx-genai/Resources/bin/WindowsARM/ortextensions.dll.signing-evidence.json"
           git diff --cached --quiet && { echo "No signed binary changes."; exit 0; }
           git commit -m "Sign committed Windows binaries"
           git push origin "HEAD:${{ env.BRANCH }}"
